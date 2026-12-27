@@ -4,7 +4,15 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <title>栖衡 · 澳洲风水 AI</title>
+  <title>栖衡 Qi Home · 澳洲住宅风水指南</title>
+  <meta
+    name="description"
+    content="为在澳洲租房和买房的你准备。选择房间与朝向，查看住宅布局、光照和看房清单。"
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23214f40'/%3E%3Cpath d='M5 19L16 8L27 19M10 16V24H22V16' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E"
+  />
   <link rel="stylesheet" href="style.css" />
   <header>
     <div class="bar">
@@ -34,10 +42,33 @@
     <section id="home">
       <div class="intro">
         <div>
-          <label class="kicker">01　/　HOME READING</label>
+          <label class="kicker">澳洲住宅指南　 /　 QI HOME</label>
           <h1>读懂你的家</h1>
-          <p>从户型与朝向出发，看看这套房子是否适合你的生活。</p>
+          <p>选择一个房间，结合朝向和生活习惯，生成你的看房清单。</p>
         </div>
+        <svg class="land" viewBox="0 0 500 170" fill="none" aria-hidden="true">
+          <circle cx="280" cy="73" r="58" fill="#eac389" />
+          <path fill="#bdd1be" d="M0 140Q90 74 206 117T500 78V170H0Z" />
+          <path fill="#739c86" d="M0 170Q115 93 239 128T500 89V170Z" />
+          <g stroke="#31594d" stroke-width="2" stroke-linejoin="round">
+            <path d="M130 144V92L208 44L285 92V144Z" fill="#fff9e9" />
+            <path d="M208 44H350L424 92H285Z" fill="#517867" />
+            <path d="M285 92H417V144H285Z" fill="#e1e4cd" />
+            <path
+              d="M115 96L208 37L296 94M175 144V90H239V144M207 90V144M175 108H239M304 144V104H392V144M326 104V144M348 104V144M370 104V144"
+            />
+            <path
+              d="M41 147H471M80 156H379M222 164H407M325 41q9-10 18 0q8-11 17-4M379 26q8-8 14 0q6-9 14-5"
+            />
+            <path d="M90 147V72M447 147V60" />
+          </g>
+          <g fill="#31594d">
+            <ellipse cx="90" cy="94" rx="19" ry="43" />
+            <ellipse cx="447" cy="85" rx="15" ry="51" />
+            <ellipse cx="116" cy="125" rx="13" ry="19" />
+            <ellipse cx="422" cy="129" rx="17" ry="16" />
+          </g>
+        </svg>
         <button id="upload">↑　导入户型图</button
         ><input
           type="file"
@@ -125,8 +156,10 @@
       <article id="daily"></article>
     </section>
     <footer>
-      栖衡　/　澳洲住宅文化指南　
-      ·　传统说法仅供文化参考，购租前请核实房屋状况。
+      <a href="https://github.com/fintie/fengshui">GitHub 源码 ↗</a>　<a
+        href="https://github.com/fintie/fengshui/issues"
+        >意见反馈 ↗</a
+      >　 ·　传统说法仅供文化参考，购租前请核实房屋状况。
     </footer>
   </main>
   <dialog>
