@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>栖衡 · 澳洲风水 AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="bar">
+      <strong
+        ><svg
+          width="39"
+          height="39"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="20" cy="20" r="18" />
+          <path
+            d="M4 23L18 9l17 17M8 28l12-12 12 12M14 32v-7h11v7M20 25v9"
+          /></svg
+        >栖衡 <small>QI HOME</small></strong
+      >
+      <nav>
+        <button class="on">住宅诊断</button><button>宜忌查询</button
+        ><button>每日运势</button>
+      </nav>
+      <button id="save">收藏报告</button>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="intro">
+        <div>
+          <label class="kicker">01　/　HOME READING</label>
+          <h1>读懂你的家</h1>
+          <p>从户型与朝向出发，看看这套房子是否适合你的生活。</p>
+        </div>
+        <button id="upload">↑　导入户型图</button
+        ><input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+          id="file"
+        />
+      </div>
+      <div class="layout">
+        <div class="paper">
+          <div class="row">
+            <b id="planName">悉尼 · 两居室示例</b
+            ><button id="reset">↺　恢复示例</button>
+          </div>
+          <div class="drawing">
+            <img
+              src="plan.svg"
+              alt="两居室示例平面图，北侧为阳台和客厅"
+              id="plan"
+            />
+            <div id="pins"></div>
+            <div id="compass">N<span>▲</span></div>
+          </div>
+          <div class="legend">
+            <span>●　<span id="selected">客厅</span></span
+            ><span id="hint">点击房间标记切换分析区域</span>
+          </div>
+        </div>
+        <aside>
+          <label class="kicker">PROPERTY DETAILS</label>
+          <h2>住宅信息</h2>
+          <form id="form">
+            <div class="pair">
+              <label
+                >所在城市<select id="city">
+                  <option>悉尼</option>
+                  <option>墨尔本</option>
+                  <option>布里斯班</option>
+                  <option>珀斯</option>
+                  <option>阿德莱德</option>
+                  <option>堪培拉</option>
+                  <option>霍巴特</option>
+                  <option>达尔文</option>
+                </select></label
+              >
+              <label
+                >看房目的<select id="purpose">
+                  <option>租房</option>
+                  <option>买房</option>
+                  <option>自住改善</option>
+                </select></label
+              >
+            </div>
+            <label>重点空间<select id="room"></select></label>
+            <label>该空间主要窗户朝向<select id="direction"></select></label>
+            <label
+              >最关注的问题<select id="priority">
+                <option>采光与舒适度</option>
+                <option>睡眠与安静</option>
+                <option>动线与布局</option>
+                <option>隐私与安全</option>
+              </select></label
+            >
+            <button class="primary">生成住宅诊断　→</button>
+            <small id="privacy"
+              >户型图仅在浏览器中显示，不上传。请手动确认朝向。</small
+            >
+          </form>
+        </aside>
+      </div>
+      <article id="report" hidden></article>
+    </section>
+    <section hidden id="lookup">
+      <label class="kicker">02　/　ROOM GUIDE</label>
+      <h1>宜忌查询</h1>
+      <p>选择空间，查看传统说法和可以现场验证的细节。</p>
+      <div class="chips"></div>
+      <article id="tips"></article>
+    </section>
+    <section hidden id="day">
+      <label class="kicker">03　/　DAILY REFLECTION</label>
+      <h1>每日运势</h1>
+      <p>用一件小事改善今天的居住体验。每日主题为文化娱乐内容，不预测吉凶。</p>
+      <label>选择日期<input type="date" id="date" /></label>
+      <article id="daily"></article>
+    </section>
+    <footer>
+      栖衡　/　澳洲住宅文化指南　
+      ·　传统说法仅供文化参考，购租前请核实房屋状况。
+    </footer>
+  </main>
+  <dialog>
+    <button id="close">关闭 ×</button>
+    <h2>收藏报告</h2>
+    <div id="saved"></div>
+  </dialog>
+  <script src="app.js"></script>
+</html>
