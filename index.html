@@ -101,9 +101,23 @@
           <label class="kicker">PROPERTY DETAILS</label>
           <h2>住宅信息</h2>
           <form id="form">
+            <label
+              >澳洲住址或邮编（选填）
+              <input
+                id="address"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="180"
+                placeholder="例如 Chatswood NSW 2067"
+                aria-describedby="areaInfo"
+            /></label>
+            <small id="areaInfo" role="status"
+              >只需四位邮编。地址仅在本页解析，不保存门牌或街道。</small
+            >
             <div class="pair">
               <label
-                >所在城市<select id="city">
+                >备用城市<select id="city">
                   <option>悉尼</option>
                   <option>墨尔本</option>
                   <option>布里斯班</option>
@@ -156,6 +170,10 @@
       <article id="daily"></article>
     </section>
     <footer>
+      邮编数据由 <a href="https://www.geonames.org/">GeoNames</a> 提供（<a
+        href="https://creativecommons.org/licenses/by/4.0/"
+        >CC BY 4.0</a
+      >），按州及邮编汇总纬度。<br />
       <a href="https://github.com/fintie/fengshui">GitHub 源码 ↗</a>　<a
         href="https://github.com/fintie/fengshui/issues"
         >意见反馈 ↗</a
@@ -167,5 +185,6 @@
     <h2>收藏报告</h2>
     <div id="saved"></div>
   </dialog>
+  <script src="postcodes.js"></script>
   <script src="app.js"></script>
 </html>
