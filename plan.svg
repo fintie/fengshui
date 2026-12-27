@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440">
+<defs>
+<pattern id="wood" width="72" height="14" patternUnits="userSpaceOnUse"><rect width="72" height="14" fill="#f4e7ce"/><path d="M0 0H72M0 7H72M12 0v7M42 7v7" stroke="#dfcfb0" stroke-width=".65"/></pattern>
+<pattern id="tile" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#dedfd6" stroke="#fcfcf7"/></pattern>
+<g id="plant" fill="#829c73" stroke="#52745a"><circle r="13" fill="#cbac82"/><ellipse cy="-10" rx="5" ry="11" transform="rotate(0)"/><ellipse cy="-10" rx="5" ry="11" transform="rotate(51)"/><ellipse cy="-10" rx="5" ry="11" transform="rotate(102)"/><ellipse cy="-10" rx="5" ry="11" transform="rotate(153)"/><ellipse cy="-10" rx="5" ry="11" transform="rotate(204)"/><ellipse cy="-10" rx="5" ry="11" transform="rotate(255)"/><ellipse cy="-10" rx="5" ry="11" transform="rotate(306)"/></g>
+<g id="bed" stroke="#9e907e" fill="#fffdf5"><rect width="104" height="125" rx="4"/><rect x="7" y="5" width="41" height="24" rx="5"/><rect x="55" y="5" width="41" height="24" rx="5"/><path fill="#e8e5d9" d="M1 33H103V124H1Z"/><path fill="#aebea2" d="M1 89H103v27H1z"/></g>
+<filter id="shade" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="2" dy="7" stdDeviation="7" flood-opacity=".18"/></filter>
+</defs>
+<g filter="url(#shade)"><path fill="url(#wood)" d="M75 74H561V400H75Z"/><path d="M75 20H325V74H75Z" fill="url(#tile)" stroke="#667567" stroke-width="3"/></g>
+<path fill="url(#tile)" d="M75 265H228V400H75ZM280 275H383V400H280Z"/>
+<g fill="#fcf8ea" stroke="#a9a48f" stroke-width="2"><rect x="100" y="97" width="183" height="139" rx="5" fill="#e1ddc3"/><path d="M102 104h43v86h42v30h-85Z" fill="#a9b9a0"/><rect x="111" y="109" width="34" height="37" rx="5"/><rect x="111" y="148" width="34" height="37" rx="5"/><ellipse cx="204" cy="162" rx="35" ry="25"/><rect x="294" y="109" width="16" height="102" fill="#be976f"/>
+<path d="M81 277h32v85h102v32H81Z"/><rect x="129" y="370" width="37" height="17" rx="4"/><circle cx="96" cy="310" r="9"/><circle cx="96" cy="337" r="9"/>
+<rect x="293" y="347" width="78" height="41" rx="12"/><ellipse cx="356" cy="301" rx="14" ry="19"/>
+<circle cx="201" cy="46" r="18"/><circle cx="167" cy="46" r="11"/><circle cx="235" cy="46" r="11"/>
+<path d="M342 83h40v87h-40zM393 240h29v116h-29z" fill="#d6b790"/></g>
+<use href="#bed" x="423" y="83"/><use href="#bed" transform="translate(451 247) scale(.91 1.06)"/>
+<g fill="none" stroke="#344c42" stroke-width="8" stroke-linecap="square"><path d="M223 400H75V74H561V400H271M330 74V181M330 226H561M388 226V246M388 288V400M278 400V324M278 278H388M75 263H173M224 263V291"/></g>
+<path d="M222 400v-47a47 47 0 0 1 47 47M330 182h42a42 42 0 0 1-42 42M388 246h41a41 41 0 0 1-41 41M279 324h44a44 44 0 0 0-44-44" fill="none" stroke="#8c8c77" stroke-width="1.5"/>
+<path d="M122 74H274M404 74H517M561 289V359M75 299V353M418 400H514" fill="none" stroke="#b1d6d0" stroke-width="7"/>
+<use href="#plant" x="102" y="47"/><use href="#plant" x="299" y="47"/><use href="#plant" x="302" y="246"/><use href="#plant" x="540" y="205"/>
+<text x="245" y="424" font-size="12" text-anchor="middle" fill="#475849">↑ 入户</text></svg>
