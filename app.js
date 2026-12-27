@@ -259,6 +259,36 @@ $("#form").onsubmit = (e) => {
       btn.disabled = false;
     }
   };
+  if (
+    !["localhost", "127.0.0.1"].includes(location.hostname) ||
+    location.pathname !== "/"
+  ) {
+    $("#ask").remove();
+    $("#answer").remove();
+    const title = box.querySelector("hr + h3");
+    const checks = [
+      r.task.split("。")[0],
+      "复核窗户方向与周边遮挡",
+      "记录需要再次确认的房屋问题",
+    ];
+    checks.forEach((text) => {
+      const row = document.createElement("label");
+      row.className = "check";
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.onchange = updateProgress;
+      row.append(check, text);
+      box.append(row);
+    });
+    function updateProgress() {
+      title.textContent =
+        "看房清单　" +
+        box.querySelectorAll("input:checked").length +
+        " / " +
+        checks.length;
+    }
+    updateProgress();
+  }
   box.scrollIntoView({ behavior: "smooth" });
 };
 $("#save").onclick = () => {
