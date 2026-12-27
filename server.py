@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {"/": "text/html", "/index.html": "text/html", "/style.css": "text/css",
-          "/app.js": "text/javascript", "/plan.svg": "image/svg+xml"}
+          "/postcodes.js": "text/javascript", "/app.js": "text/javascript", "/plan.svg": "image/svg+xml"}
 PORT = int(os.getenv("PORT", "8765"))
 
 
