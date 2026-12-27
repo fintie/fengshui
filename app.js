@@ -84,7 +84,7 @@ dirs.forEach((d) => dir.add(new Option(d, d)));
 let photo, reportData;
 function selectRoom(i) {
   room.selectedIndex = i;
-  dir.value = photo ? "待确认" : rooms[i][3];
+  dir.value = photo || $("#address").value.trim() ? "待确认" : rooms[i][3];
   $("#selected").textContent = room.value;
   all("#pins button").forEach((b, j) => b.classList.toggle("on", j === i));
   $("#report").hidden = true;
@@ -122,7 +122,9 @@ $("#form").onchange = () => {
   $("#report").hidden = true;
   $("#planName").textContent = photo
     ? "我的户型图"
-    : city.value + " · 两居室示例";
+    : area
+      ? "两居室示例 · 非实际户型"
+      : city.value + " · 两居室示例";
 };
 $("#upload").onclick = () => $("#file").click();
 $("#file").onchange = async (e) => {
@@ -153,6 +155,64 @@ $("#reset").onclick = () => {
   if (photo) URL.revokeObjectURL(photo);
   location.reload();
 };
+const address = $("#address");
+let area;
+function resolveArea() {
+  const value = address.value.normalize("NFKC").trim().toUpperCase();
+  const match = value.match(
+    /(?:^|[\s,，])(\d{4})(?:[\s,，]+(?:AUSTRALIA|AU|澳大利亚|澳洲))?[\s,，]*$/,
+  );
+  const state = value.match(
+    /\b(NSW|ACT|QLD|VIC|SA|WA|TAS|NT)\b(?=[\s,，]+\d{4})/,
+  )?.[1];
+  const records =
+    match && typeof postcodeRows !== "undefined"
+      ? postcodeRows.filter(
+          (row) =>
+            row.startsWith(match[1]) &&
+            (!state || row.match(/[A-Z]+/)[0] === state),
+        )
+      : [];
+  area = null;
+  let error = "";
+  if (value && !match) error = "请在住址末尾加四位澳洲邮编，或清空后选择城市。";
+  else if (value && !records.length)
+    error = "邮编未收录或与州缩写不符，请核对后再试。";
+  else if (records.length > 1)
+    error = "邮编跨州，请在邮编前加州缩写，例如 ACT 2620。";
+  else if (records.length === 1) {
+    const m = records[0].match(/^(\d{4})([A-Z]+)([\d.]+)$/);
+    const lat = Number(m[3]);
+    area = {
+      name: m[2] + " " + m[1],
+      lat,
+      winter: Math.round(90 - lat - 23.44),
+      summer: Math.round(90 - Math.abs(lat - 23.44)),
+    };
+  }
+  address.setCustomValidity(error);
+  city.disabled = !!value;
+  $("#areaInfo").textContent =
+    error ||
+    (area
+      ? area.name +
+        " · 约南纬 " +
+        area.lat.toFixed(1) +
+        "°。按邮编估算，不核验门牌。请确认实际窗向。"
+      : "只需四位邮编。地址仅在本页解析，不保存门牌或街道。");
+  $("#areaInfo").style.color = error ? "#a34524" : "";
+  $("#report").hidden = true;
+  $("#planName").textContent = photo
+    ? "我的户型图"
+    : area
+      ? "两居室示例 · 非实际户型"
+      : city.value + " · 两居室示例";
+}
+address.oninput = () => {
+  if (address.value.trim()) dir.value = "待确认";
+  resolveArea();
+};
+resolveArea();
 function reading() {
   const d = dir.value;
   const light =
@@ -170,9 +230,21 @@ function reading() {
             : d.includes("南")
               ? "南向窗在澳洲南部通常少冬日直射，留意阴冷和潮气。"
               : "");
-  const climate = ["达尔文", "布里斯班"].includes(city.value)
-    ? "炎热季重点核实遮阳和空气流通，留意潮湿；热带地区太阳方向随季节变化。"
-    : "冬夏分别观察有效日照，不凭朝向判断全年温度。";
+  const climate = area
+    ? "\n冬至太阳正午高度约 " +
+      area.winter +
+      "°，夏至约 " +
+      area.summer +
+      "°。" +
+      (area.lat < 23.44
+        ? "当地位于热带，夏至正午太阳在南侧，南北两侧都要查遮阳。"
+        : "冬至正午太阳位于北侧，检查北侧邻楼和树木的遮挡。") +
+      (d === "无外窗"
+        ? "该空间无外窗，以上角度仅作室外参考。"
+        : "太阳高度不能直接推断室内日照时长。")
+    : ["达尔文", "布里斯班"].includes(city.value)
+      ? "炎热季重点核实遮阳和空气流通，留意潮湿；热带地区太阳方向随季节变化。"
+      : "冬夏分别观察有效日照，不凭朝向判断全年温度。";
   const task = [
     "在常用座位关灯阅读，检查眩光和阴影。",
     "在夜间或交通高峰复看，检查隔音。",
@@ -186,7 +258,7 @@ function reading() {
   ][purpose.selectedIndex];
   const r = rooms[room.selectedIndex];
   return {
-    title: [city.value, purpose.value, room.value, d].join(" · "),
+    title: [area?.name || city.value, purpose.value, room.value, d].join(" · "),
     focus: priority.value,
     light: light + climate,
     layout: "宜" + r[4] + "。避免" + r[5] + "。",
@@ -211,6 +283,8 @@ function saved() {
 }
 $("#form").onsubmit = (e) => {
   e.preventDefault();
+  resolveArea();
+  if (!address.reportValidity()) return;
   const r = (reportData = reading()),
     box = $("#report");
   box.hidden = false;
